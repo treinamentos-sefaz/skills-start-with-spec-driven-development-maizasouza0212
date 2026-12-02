@@ -2,7 +2,7 @@
 
 ## Baseline
 
-Este plano implementa a versão 1.1 da spec. Mudanças futuras devem atualizar
+Este plano implementa a versão 1.2 da spec. Mudanças futuras devem atualizar
 este documento por análise de impacto antes de alterar tasks ou código.
 
 ## Arquitetura
@@ -34,6 +34,7 @@ O modelo da baseline não contém dados diários.
 |---|---|---|
 | Buscar cidades | `geocoding-api.open-meteo.com/v1/search` | `name`, `count=5`, `language=pt`, `format=json` |
 | Consultar clima | `api.open-meteo.com/v1/forecast` | `latitude`, `longitude`, `current`, `timezone=auto` |
+| Consultar previsão diária | `api.open-meteo.com/v1/forecast` (requisição separada) | `latitude`, `longitude`, `daily=temperature_2m_max,temperature_2m_min,weather_code`, `timezone=auto`, `forecast_days=7` |
 
 ## Decisões
 
@@ -77,10 +78,11 @@ representam o mesmo dia.
 
 | Decisão | Escolha | Alternativa descartada | Motivo |
 |---|---|---|---|
-| Modelo Diário | Estender `WeatherData` com os arrays retornados pela API | Criar uma segunda árvore de estado | Mantém clima atual e previsão na mesma resposta |
+| Modelo Diário | Estender `WeatherData` com os arrays retornados pela API | Criar uma segunda árvore de estado | Mantém clima atual e previsão no mesmo objeto de domínio |
 | Período | `forecast_days=7` | Cortar um retorno maior na UI | O contrato é aplicado na fronteira externa |
 | Campos | Solicitar apenas máxima, mínima e `weather_code` | Solicitar todos os campos diários | Evita dados sem requisito |
 | Apresentação | Estender `WeatherCard` | Criar outro fluxo de seleção | Preserva a jornada existente |
+| Falha da previsão | Requisição separada; falha mostra erro só na previsão (CA5.4) | Uma requisição única, em que a falha derruba o clima atual | Preserva F2 quando a previsão falha |
 
 ### Estratégia de testes do delta
 
@@ -89,6 +91,7 @@ representam o mesmo dia.
 | CA5.1 | Prova `forecast_days=7` e sete datas retornadas | Prova exatamente sete entradas | Prova sete entradas após busca e seleção |
 | CA5.2 | Prova os arrays `temperature_2m_max` e `temperature_2m_min` | Prova máxima e mínima associadas a cada dia | Prova máxima e mínima na jornada |
 | CA5.3 | Prova o array `weather_code` | Prova descrição e representação WMO por dia | Prova a condição na jornada |
+| CA5.4 | Prova que erro da previsão não altera `current` | Prova erro da previsão com clima atual visível | Prova falha da previsão isolada na jornada |
 
 A cobertura de F2 permanece nos testes existentes de serviço, componente e
 E2E para detectar regressão do clima atual.

@@ -81,17 +81,22 @@ test("CA5.1-CA5.3: apresenta sete dias de previsão após buscar e selecionar um
   const days = region.getByRole("listitem");
   await expect(days).toHaveCount(7);
 
-  await expect(days.nth(0)).toContainText("10°C / 1°C");
-  await expect(
-    days.nth(0).getByRole("img", { name: "Céu limpo" }),
-  ).toBeVisible();
-  await expect(days.nth(2)).toContainText("12°C / 3°C");
-  await expect(days.nth(2).getByRole("img", { name: "Névoa" })).toBeVisible();
-  await expect(days.nth(5)).toContainText("15°C / 6°C");
-  await expect(
-    days.nth(5).getByRole("img", { name: "Tempestade" }),
-  ).toBeVisible();
-  await expect(days.nth(6)).toContainText("16°C / 7°C");
+  const expectedDays = [
+    { max: 10, min: 1, condition: "Céu limpo" },
+    { max: 11, min: 2, condition: "Encoberto" },
+    { max: 12, min: 3, condition: "Névoa" },
+    { max: 13, min: 4, condition: "Chuva fraca" },
+    { max: 14, min: 5, condition: "Pancadas leves" },
+    { max: 15, min: 6, condition: "Tempestade" },
+    { max: 16, min: 7, condition: "Parcialmente nublado" },
+  ];
+  for (const [index, expected] of expectedDays.entries()) {
+    const day = days.nth(index);
+    await expect(day).toContainText(`${expected.max}°C / ${expected.min}°C`);
+    await expect(
+      day.getByRole("img", { name: expected.condition }),
+    ).toBeVisible();
+  }
 });
 
 test("CA1.4: apresenta erro quando a busca de cidades falha", async ({

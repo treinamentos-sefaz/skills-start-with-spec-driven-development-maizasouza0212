@@ -1,5 +1,9 @@
 import { useCallback, useState } from "react";
-import { fetchDailyForecast, fetchWeather, searchLocations } from "../services/weather";
+import {
+  fetchDailyForecast,
+  fetchWeather,
+  searchLocations,
+} from "../services/weather";
 import type {
   AsyncState,
   DailyForecast,
@@ -14,9 +18,9 @@ export function useWeather() {
   const [weatherState, setWeatherState] = useState<AsyncState<WeatherData>>({
     status: "idle",
   });
-  const [forecastState, setForecastState] = useState<
-    AsyncState<DailyForecast>
-  >({ status: "idle" });
+  const [forecastState, setForecastState] = useState<AsyncState<DailyForecast>>(
+    { status: "idle" },
+  );
 
   const search = useCallback(async (query: string) => {
     if (!query.trim()) {
@@ -52,9 +56,7 @@ export function useWeather() {
         setForecastState({
           status: "error",
           message:
-            error instanceof Error
-              ? error.message
-              : "Erro ao buscar previsão.",
+            error instanceof Error ? error.message : "Erro ao buscar previsão.",
         }),
       );
 

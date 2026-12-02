@@ -51,7 +51,10 @@ describe("WeatherCard", () => {
 
   it("CA5.1: apresenta exatamente sete entradas de previsão", () => {
     render(
-      <WeatherCard data={weather} forecast={{ status: "success", data: forecast }} />,
+      <WeatherCard
+        data={weather}
+        forecast={{ status: "success", data: forecast }}
+      />,
     );
 
     const region = screen.getByRole("region", {
@@ -62,7 +65,10 @@ describe("WeatherCard", () => {
 
   it("CA5.2: apresenta máxima e mínima associadas a cada dia", () => {
     render(
-      <WeatherCard data={weather} forecast={{ status: "success", data: forecast }} />,
+      <WeatherCard
+        data={weather}
+        forecast={{ status: "success", data: forecast }}
+      />,
     );
 
     const items = within(
@@ -75,14 +81,21 @@ describe("WeatherCard", () => {
 
   it("CA5.3: apresenta a condição WMO de cada dia", () => {
     render(
-      <WeatherCard data={weather} forecast={{ status: "success", data: forecast }} />,
+      <WeatherCard
+        data={weather}
+        forecast={{ status: "success", data: forecast }}
+      />,
     );
 
     const items = within(
       screen.getByRole("region", { name: "Previsão de 7 dias para São Paulo" }),
     ).getAllByRole("listitem");
-    expect(within(items[0]).getByRole("img", { name: "Céu limpo" })).toBeInTheDocument();
-    expect(within(items[5]).getByRole("img", { name: "Tempestade" })).toBeInTheDocument();
+    expect(
+      within(items[0]).getByRole("img", { name: "Céu limpo" }),
+    ).toBeInTheDocument();
+    expect(
+      within(items[5]).getByRole("img", { name: "Tempestade" }),
+    ).toBeInTheDocument();
     expect(items[2]).toHaveTextContent("Névoa");
   });
 
@@ -97,8 +110,8 @@ describe("WeatherCard", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(
       "Erro ao buscar previsão: 500",
     );
-    expect(screen.getByLabelText("Clima atual para São Paulo")).toHaveTextContent(
-      "24°C",
-    );
+    expect(
+      screen.getByLabelText("Clima atual para São Paulo"),
+    ).toHaveTextContent("24°C");
   });
 });

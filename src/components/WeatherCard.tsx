@@ -28,7 +28,9 @@ export function WeatherCard({ data, forecast }: WeatherCardProps) {
       >
         <div className="flex items-start justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-gray-800">{location.name}</h2>
+            <h2 className="text-2xl font-bold text-gray-800">
+              {location.name}
+            </h2>
             <p className="text-sm text-gray-500">
               {location.admin1 ? `${location.admin1}, ` : ""}
               {location.country}

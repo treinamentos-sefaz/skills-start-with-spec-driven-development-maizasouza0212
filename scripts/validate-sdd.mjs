@@ -22,7 +22,7 @@ const files = {
   tasks: readFileSync("tasks/weather-app-tasks.md", "utf8"),
 };
 
-const acceptanceCriteria = ["CA5.1", "CA5.2", "CA5.3"];
+const acceptanceCriteria = ["CA5.1", "CA5.2", "CA5.3", "CA5.4"];
 const baselineCriteria = {
   F1: ["CA1.1", "CA1.2", "CA1.3", "CA1.4"],
   F2: ["CA2.1", "CA2.2", "CA2.3", "CA2.4", "CA2.5", "CA2.6"],

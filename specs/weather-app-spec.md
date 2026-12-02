@@ -2,9 +2,9 @@
 
 ## Estado da spec
 
-- **Versão:** 1.1
+- **Versão:** 1.2
 - **Baseline:** busca de cidade e clima atual
-- **Última decisão:** acrescentar previsão diária de 7 dias; previsão horária permanece fora de escopo
+- **Última decisão:** falha da previsão não oculta o clima atual; previsão horária permanece fora de escopo
 
 ## Escopo
 
@@ -54,6 +54,7 @@ previsão diária dos próximos 7 dias usando a Open-Meteo, sem autenticação.
 - **CA5.1:** DADO uma localização selecionada, QUANDO o clima for carregado, ENTÃO exatamente 7 dias de previsão são apresentados.
 - **CA5.2:** DADO um dia da previsão, QUANDO ele for apresentado, ENTÃO suas temperaturas máxima e mínima são exibidas em Celsius.
 - **CA5.3:** DADO um dia da previsão, QUANDO ele for apresentado, ENTÃO sua condição climática WMO possui descrição e representação visual.
+- **CA5.4:** DADO uma falha na consulta da previsão, QUANDO o clima atual tiver sido obtido, ENTÃO o clima atual continua apresentado e uma mensagem de erro da previsão é apresentada.
 
 ## Contrato observável
 
@@ -70,3 +71,4 @@ previsão diária dos próximos 7 dias usando a Open-Meteo, sem autenticação.
 |---|---|---|
 | 1.0 | Baseline de busca e clima atual | CA1.1–CA4.3 |
 | 1.1 | Previsão diária dos próximos 7 dias | CA5.1–CA5.3 |
+| 1.2 | Falha da previsão isolada do clima atual | CA5.4 |

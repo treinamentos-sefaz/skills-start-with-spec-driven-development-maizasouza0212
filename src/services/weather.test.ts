@@ -125,4 +125,13 @@ describe("fetchDailyForecast", () => {
     );
     await expect(fetchDailyForecast(location)).rejects.toThrow(/500/);
   });
+
+  it("CA5.4: trata resposta sem dados diários como falha da previsão", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ current: {} }), { status: 200 }),
+    );
+    await expect(fetchDailyForecast(location)).rejects.toThrow(
+      /sem dados diários/,
+    );
+  });
 });

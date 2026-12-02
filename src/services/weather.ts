@@ -59,5 +59,8 @@ export async function fetchDailyForecast(
   }
 
   const data = await response.json();
+  if (!data.daily) {
+    throw new Error("Resposta de previsão sem dados diários");
+  }
   return data.daily as DailyForecast;
 }

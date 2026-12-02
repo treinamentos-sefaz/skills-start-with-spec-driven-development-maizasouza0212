@@ -24,6 +24,7 @@ flowchart LR
 - `Location`: identidade, nome, coordenadas, país e região opcional.
 - `WeatherData.location`: localização selecionada.
 - `WeatherData.current`: temperatura, sensação, código WMO, vento e umidade.
+- `DailyForecast`: previsão diária de 7 dias, com arrays alinhados por índice (data, máxima, mínima e código WMO).
 - `AsyncState<T>`: estados `idle`, `loading`, `success` e `error`.
 
 O modelo da baseline não contém dados diários.
@@ -65,7 +66,8 @@ primeiro este plano e coordena os deltas derivados antes de nova implementação
 
 | Superfície | Impacto mínimo |
 |---|---|
-| `WeatherData` | Acrescentar `daily` com arrays de data, máxima, mínima e código WMO |
+| `WeatherData` | Sem alteração: mantém `location` e `current` |
+| Tipo `DailyForecast` | Novo tipo com arrays de data, máxima, mínima e código WMO, alinhados por índice |
 | Open-Meteo Forecast | Solicitar `daily=temperature_2m_max,temperature_2m_min,weather_code`, `timezone=auto` e `forecast_days=7` |
 | `WeatherCard` | Preservar a região de clima atual e acrescentar uma região acessível com sete entradas diárias |
 | Testes | Usar fixtures com valores distintos e provar serviço, componente e jornada E2E |
@@ -78,7 +80,7 @@ representam o mesmo dia.
 
 | Decisão | Escolha | Alternativa descartada | Motivo |
 |---|---|---|---|
-| Modelo Diário | Estender `WeatherData` com os arrays retornados pela API | Criar uma segunda árvore de estado | Mantém clima atual e previsão no mesmo objeto de domínio |
+| Modelo Diário | Tipo `DailyForecast` separado, obtido por `fetchDailyForecast`; o hook combina clima atual e previsão | Estender `WeatherData` com `daily`, o que faria a previsão compartilhar o estado e a falha do clima atual | Mantém o clima atual intacto quando a previsão falha (CA5.4) |
 | Período | `forecast_days=7` | Cortar um retorno maior na UI | O contrato é aplicado na fronteira externa |
 | Campos | Solicitar apenas máxima, mínima e `weather_code` | Solicitar todos os campos diários | Evita dados sem requisito |
 | Apresentação | Estender `WeatherCard` | Criar outro fluxo de seleção | Preserva a jornada existente |

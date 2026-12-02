@@ -1,4 +1,4 @@
-import type { Location, WeatherData } from "../types/weather";
+import type { DailyForecast, Location, WeatherData } from "../types/weather";
 
 const GEOCODING_API = "https://geocoding-api.open-meteo.com/v1/search";
 const FORECAST_API = "https://api.open-meteo.com/v1/forecast";
@@ -38,4 +38,26 @@ export async function fetchWeather(location: Location): Promise<WeatherData> {
 
   const data = await response.json();
   return { location, current: data.current };
+}
+
+export async function fetchDailyForecast(
+  location: Location,
+): Promise<DailyForecast> {
+  const url = new URL(FORECAST_API);
+  url.searchParams.set("latitude", String(location.latitude));
+  url.searchParams.set("longitude", String(location.longitude));
+  url.searchParams.set(
+    "daily",
+    "temperature_2m_max,temperature_2m_min,weather_code",
+  );
+  url.searchParams.set("forecast_days", "7");
+  url.searchParams.set("timezone", "auto");
+
+  const response = await fetch(url.toString());
+  if (!response.ok) {
+    throw new Error(`Erro ao buscar previsão: ${response.status}`);
+  }
+
+  const data = await response.json();
+  return data.daily as DailyForecast;
 }

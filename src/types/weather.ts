@@ -24,6 +24,14 @@ export interface WeatherData {
   };
 }
 
+/** Previsão diária; os arrays são alinhados por índice (mesmo dia em cada posição) */
+export interface DailyForecast {
+  time: string[];
+  temperature_2m_max: number[];
+  temperature_2m_min: number[];
+  weather_code: WmoCode[];
+}
+
 /** Estado de uma requisição assíncrona */
 export type AsyncState<T> =
   | { status: "idle" }

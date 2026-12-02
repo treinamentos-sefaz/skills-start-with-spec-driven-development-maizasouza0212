@@ -4,7 +4,8 @@ import { useWeather } from "./hooks/useWeather";
 import type { Location } from "./types/weather";
 
 export default function App() {
-  const { searchState, weatherState, search, selectLocation } = useWeather();
+  const { searchState, weatherState, forecastState, search, selectLocation } =
+    useWeather();
 
   function handleLocationSelect(location: Location) {
     selectLocation(location);
@@ -69,7 +70,7 @@ export default function App() {
 
       {weatherState.status === "success" && (
         <div className="mt-8">
-          <WeatherCard data={weatherState.data} />
+          <WeatherCard data={weatherState.data} forecast={forecastState} />
         </div>
       )}
     </main>

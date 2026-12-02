@@ -58,6 +58,12 @@ describe("useWeather", () => {
 
   it("CA2.5: carrega o clima da localização selecionada", async () => {
     vi.spyOn(service, "fetchWeather").mockResolvedValue(weather);
+    vi.spyOn(service, "fetchDailyForecast").mockResolvedValue({
+      time: [],
+      temperature_2m_max: [],
+      temperature_2m_min: [],
+      weather_code: [],
+    });
     const { result } = renderHook(() => useWeather());
 
     act(() => void result.current.selectLocation(location));

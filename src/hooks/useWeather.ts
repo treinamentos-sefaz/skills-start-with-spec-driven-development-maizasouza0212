@@ -1,6 +1,11 @@
 import { useCallback, useState } from "react";
-import { fetchWeather, searchLocations } from "../services/weather";
-import type { AsyncState, Location, WeatherData } from "../types/weather";
+import { fetchDailyForecast, fetchWeather, searchLocations } from "../services/weather";
+import type {
+  AsyncState,
+  DailyForecast,
+  Location,
+  WeatherData,
+} from "../types/weather";
 
 export function useWeather() {
   const [searchState, setSearchState] = useState<AsyncState<Location[]>>({
@@ -9,6 +14,9 @@ export function useWeather() {
   const [weatherState, setWeatherState] = useState<AsyncState<WeatherData>>({
     status: "idle",
   });
+  const [forecastState, setForecastState] = useState<
+    AsyncState<DailyForecast>
+  >({ status: "idle" });
 
   const search = useCallback(async (query: string) => {
     if (!query.trim()) {
@@ -35,7 +43,21 @@ export function useWeather() {
 
   const selectLocation = useCallback(async (location: Location) => {
     setWeatherState({ status: "loading" });
+    setForecastState({ status: "loading" });
     setSearchState({ status: "idle" });
+
+    fetchDailyForecast(location)
+      .then((data) => setForecastState({ status: "success", data }))
+      .catch((error: unknown) =>
+        setForecastState({
+          status: "error",
+          message:
+            error instanceof Error
+              ? error.message
+              : "Erro ao buscar previsão.",
+        }),
+      );
+
     try {
       setWeatherState({
         status: "success",
@@ -50,5 +72,5 @@ export function useWeather() {
     }
   }, []);
 
-  return { searchState, weatherState, search, selectLocation };
+  return { searchState, weatherState, forecastState, search, selectLocation };
 }
